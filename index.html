@@ -2,228 +2,199 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>ThriftFit — Outfit Inspiration & Thrift Fashion Indonesia</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
     --cream: #F5F0E8;
     --black: #1A1208;
-    --brown: #6B4C2A;
     --terracotta: #C4673A;
     --sage: #7A9E7E;
     --dusty: #D4A882;
     --text-muted: #8C7B6B;
-    --footer-bg: #1A1208;
-    --footer-text: #F5F0E8;
-    --line-green: #06C755;
     --whatsapp-green: #25D366;
+    --line-green: #06C755;
+    --instagram: #E4405F;
+    --tiktok: #000000;
+    --twitter: #1DA1F2;
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--cream);
-    color: var(--black);
-    overflow-x: hidden;
-  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--black); }
   .container { max-width: 1400px; margin: 0 auto; padding: 0 5%; }
 
-  /* NAVBAR */
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
     display: flex; align-items: center; justify-content: space-between;
     padding: 0.8rem 5%; background: rgba(245,240,232,0.98);
     backdrop-filter: blur(12px); border-bottom: 1px solid rgba(107,76,42,0.15);
   }
-  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: var(--black); text-decoration: none; }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: var(--black); text-decoration: none; cursor: pointer; }
   .nav-logo span { color: var(--terracotta); }
   .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links li a { text-decoration: none; color: var(--black); font-size: 0.85rem; font-weight: 500; text-transform: uppercase; opacity: 0.75; display: flex; align-items: center; gap: 6px; cursor: pointer; transition: opacity 0.2s; }
+  .nav-links li a { text-decoration: none; color: var(--black); font-size: 0.85rem; font-weight: 500; text-transform: uppercase; display: flex; align-items: center; gap: 6px; cursor: pointer; opacity: 0.75; }
   .nav-links li a:hover { opacity: 1; }
-  .nav-right { display: flex; gap: 1rem; align-items: center; }
+  .nav-right { display: flex; gap: 0.8rem; align-items: center; }
   .nav-icon-btn { position: relative; background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--black); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
   .nav-icon-btn:hover { background: rgba(0,0,0,0.08); transform: scale(1.05); }
   .badge { position: absolute; top: -2px; right: -2px; background: var(--terracotta); color: white; font-size: 0.65rem; padding: 2px 6px; border-radius: 50%; min-width: 18px; text-align: center; }
-  .btn-outline { padding: 0.45rem 1.2rem; border: 1.5px solid var(--black); background: transparent; border-radius: 50px; font-weight: 500; cursor: pointer; transition: 0.2s; margin: 0 4px; }
+  .btn-outline { padding: 0.45rem 1.2rem; border: 1.5px solid var(--black); background: transparent; border-radius: 50px; cursor: pointer; transition: 0.2s; }
   .btn-outline:hover { background: var(--black); color: var(--cream); }
-  .btn-fill { padding: 0.45rem 1.2rem; background: var(--terracotta); color: white; border: none; border-radius: 50px; font-weight: 500; cursor: pointer; transition: 0.2s; margin: 0 4px; }
-  .btn-fill:hover { background: #a8522d; transform: translateY(-2px); }
-  @media (max-width: 768px) { .nav-links { gap: 1rem; } .nav-links li a span { display: none; } .nav-links li a i { font-size: 1.1rem; } .btn-outline, .btn-fill { padding: 0.4rem 0.9rem; font-size: 0.75rem; margin: 0 2px; } .nav-icon-btn { width: 36px; height: 36px; font-size: 1rem; } }
-  @media (max-width: 480px) { .nav-right { gap: 0.8rem; } .nav-logo { font-size: 1.3rem; } }
+  .btn-fill { padding: 0.45rem 1.2rem; background: var(--terracotta); color: white; border: none; border-radius: 50px; cursor: pointer; transition: 0.2s; }
+  .btn-fill:hover { background: #a8522d; }
+  @media (max-width: 768px) { 
+    .nav-links { gap: 1rem; } 
+    .nav-links li a span { display: none; } 
+    .nav-links li a i { font-size: 1.1rem; }
+    .btn-outline, .btn-fill { padding: 0.35rem 0.8rem; font-size: 0.7rem; }
+    .nav-icon-btn { width: 36px; height: 36px; font-size: 1rem; }
+  }
 
-  /* HERO */
-  .hero { min-height: 90vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 80px; margin-bottom: 2rem; }
-  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-top: 70px; } .hero-left { padding: 2rem !important; text-align: center; align-items: center; } .hero-desc { margin-left: auto; margin-right: auto; } .hero-stats { justify-content: center; } }
-  .hero-left { padding: 4rem 2rem 4rem 0; display: flex; flex-direction: column; justify-content: center; }
-  .hero-tag { background: var(--sage); display: inline-block; padding: 4px 12px; border-radius: 40px; color: white; font-size: 12px; margin-bottom: 1rem; width: fit-content; }
+  .hero { min-height: 90vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 80px; gap: 2rem; }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; text-align: center; gap: 1rem; padding-top: 70px; } .hero-left { align-items: center; } .hero-desc { margin-left: auto; margin-right: auto; } .hero-stats { justify-content: center; } }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; }
+  .hero-tag { background: var(--sage); display: inline-block; padding: 4px 15px; border-radius: 40px; color: white; font-size: 12px; margin-bottom: 1rem; width: fit-content; }
+  @media (max-width: 900px) { .hero-tag { margin-left: auto; margin-right: auto; } }
   .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 4rem); font-weight: 900; line-height: 1.1; }
-  .hero-title em { color: var(--terracotta); font-style: italic; }
-  .hero-desc { margin: 1rem 0; color: var(--text-muted); max-width: 450px; line-height: 1.6; }
-  .hero-actions { display: flex; gap: 1rem; margin: 1.5rem 0; flex-wrap: wrap; justify-content: flex-start; }
+  .hero-title em { color: var(--terracotta); }
+  .hero-desc { margin: 1rem 0; color: var(--text-muted); max-width: 450px; line-height: 1.5; }
+  .hero-actions { display: flex; gap: 1rem; margin: 1.5rem 0; flex-wrap: wrap; }
   @media (max-width: 900px) { .hero-actions { justify-content: center; } }
-  .btn-big { background: var(--black); color: white; padding: 0.7rem 1.8rem; border-radius: 40px; border: none; font-weight: 500; cursor: pointer; transition: 0.2s; }
-  .btn-big:hover { transform: translateY(-2px); background: var(--brown); }
-  .btn-ghost { background: transparent; border: 1px solid var(--black); padding: 0.7rem 1.8rem; border-radius: 40px; cursor: pointer; transition: 0.2s; }
-  .btn-ghost:hover { background: rgba(0,0,0,0.05); }
+  .btn-big { background: var(--black); color: white; padding: 0.7rem 1.8rem; border-radius: 40px; border: none; cursor: pointer; transition: 0.2s; }
   .hero-stats { display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap; }
   .stat-num { font-family: 'Playfair Display'; font-size: 1.8rem; font-weight: 800; }
-  .stat-label { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; }
-  .hero-right { position: relative; overflow: hidden; border-radius: 24px; background: #D9C5B2; }
-  .collage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; height: 100%; }
-  .collage-item { overflow: hidden; border-radius: 16px; }
-  .collage-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; min-height: 180px; }
-  .collage-img:hover { transform: scale(1.05); }
-  @media (max-width: 600px) { .collage-img { min-height: 140px; } }
+  .hero-right { border-radius: 24px; overflow: hidden; background: #D9C5B2; }
+  .collage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .collage-item { overflow: hidden; border-radius: 16px; aspect-ratio: 1/1; }
+  .collage-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
 
-  /* MARQUEE */
-  .marquee-wrap { background: var(--terracotta); color: white; padding: 12px 0; overflow: hidden; white-space: nowrap; margin: 1rem 0 2rem 0; }
-  .marquee-track { display: inline-block; animation: marqueeScroll 25s linear infinite; padding-left: 100%; }
-  .marquee-item { display: inline-block; margin: 0 20px; font-size: 0.9rem; font-weight: 500; }
-  .marquee-item i { margin-right: 8px; }
-  .marquee-dot { display: inline-block; width: 5px; height: 5px; background: rgba(255,255,255,0.6); border-radius: 50%; margin: 0 12px; vertical-align: middle; }
-  @keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
-  .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
-  @media (max-width: 768px) { .marquee-item { margin: 0 12px; font-size: 0.8rem; } .marquee-dot { margin: 0 8px; } }
+  .section-header { margin-bottom: 1.5rem; }
+  .section-eyebrow { color: var(--terracotta); letter-spacing: 2px; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.25rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; }
+  .section-title em { color: var(--terracotta); font-style: italic; }
 
-  /* GRID */
-  .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1rem; flex-wrap: wrap; }
-  .section-eyebrow { color: var(--terracotta); letter-spacing: 2px; font-size: 0.75rem; text-transform: uppercase; }
-  @media (max-width: 480px) { .section-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; } }
-  .ootd-grid, .thrift-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
-  @media (max-width: 640px) { .ootd-grid, .thrift-grid { grid-template-columns: 1fr; gap: 1rem; } }
-  .ootd-card, .thrift-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: all 0.2s; cursor: pointer; position: relative; }
-  .ootd-card:hover, .thrift-card:hover { transform: translateY(-5px); box-shadow: 0 20px 30px -12px rgba(0,0,0,0.2); }
+  .ootd-grid, .thrift-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin: 2rem 0; }
+  @media (max-width: 1024px) { .ootd-grid, .thrift-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 768px) { .ootd-grid, .thrift-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 500px) { .ootd-grid, .thrift-grid { grid-template-columns: 1fr; } }
+
+  .ootd-card, .thrift-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: 0.3s; cursor: pointer; }
+  .ootd-card:hover, .thrift-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px -12px rgba(0,0,0,0.15); }
   .card-img { aspect-ratio: 4/5; overflow: hidden; position: relative; }
-  .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
-  .ootd-card:hover .card-img img, .thrift-card:hover .card-img img { transform: scale(1.05); }
-  .card-actions { position: absolute; top: 12px; right: 12px; display: flex; gap: 8px; z-index: 2; }
-  .fav-btn, .cart-btn, .delete-btn { width: 38px; height: 38px; border-radius: 50%; background: white; border: none; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 12px rgba(0,0,0,0.15); transition: all 0.25s ease; }
-  .fav-btn { color: #888; }
-  .fav-btn.active { color: #e74c3c; }
-  .fav-btn:hover, .cart-btn:hover, .delete-btn:hover { transform: scale(1.1); }
-  .cart-btn:hover { background: var(--sage); color: white; }
-  .delete-btn:hover { background: #e74c3c; color: white; }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
   .card-info { padding: 1rem; }
-  .brand { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
-  .name { font-size: 1rem; font-weight: 600; margin: 4px 0; color: var(--terracotta); }
-  .price { font-size: 1.2rem; font-weight: 700; color: var(--terracotta); }
+  .brand { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); }
+  .product-name { font-size: 1rem; font-weight: 600; margin: 4px 0; color: var(--terracotta); }
+  .price { font-size: 1.1rem; font-weight: 700; color: var(--terracotta); }
   .price span { font-size: 0.75rem; text-decoration: line-through; color: var(--text-muted); margin-right: 6px; }
-  .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--terracotta); display: inline-flex; align-items: center; justify-content: center; color: white; font-weight: bold; object-fit: cover; }
-  .post-stats { display: flex; gap: 12px; margin-top: 8px; color: gray; font-size: 0.8rem; }
-  .trend-tag { display: inline-block; background: #eee; padding: 6px 14px; border-radius: 40px; margin: 6px; font-size: 0.8rem; cursor: pointer; transition: 0.2s; }
-  .trend-tag:hover { background: var(--terracotta); color: white; }
-  .cta-section { background: var(--sage); text-align: center; padding: 3rem 2rem; border-radius: 48px; margin: 2rem 0; color: white; }
-  .cta-section h2 { font-size: clamp(1.3rem, 4vw, 1.8rem); margin-bottom: 0.5rem; }
-  .join-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
-  .btn-wa, .btn-line { padding: 0.7rem 1.5rem; border-radius: 40px; border: none; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: 0.2s; }
-  .btn-wa { background: var(--whatsapp-green); color: white; }
-  .btn-wa:hover { transform: translateY(-2px); background: #20b859; }
-  .btn-line { background: var(--line-green); color: white; }
-  .btn-line:hover { transform: translateY(-2px); background: #05aa4a; }
-  @media (max-width: 480px) { .cta-section { padding: 2rem 1rem; margin: 1rem 0; } .btn-wa, .btn-line { padding: 0.5rem 1rem; font-size: 0.8rem; } }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--terracotta); display: inline-flex; align-items: center; justify-content: center; color: white; font-weight: bold; }
+  .post-stats { display: flex; gap: 12px; margin-top: 8px; color: gray; font-size: 0.75rem; }
 
-  /* FOOTER */
-  footer { background: var(--footer-bg); color: var(--footer-text); padding: 3rem 5% 2rem; margin-top: 3rem; }
-  .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
-  .footer-brand p { margin-top: 0.8rem; font-size: 0.85rem; opacity: 0.7; line-height: 1.5; }
-  .footer-col h4 { font-size: 1rem; margin-bottom: 1rem; letter-spacing: 1px; color: var(--dusty); }
+  .trend-tag { display: inline-block; background: white; padding: 6px 16px; border-radius: 40px; margin: 6px; font-size: 0.8rem; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.05); transition: 0.2s; }
+  .trend-tag:hover { background: var(--terracotta); color: white; }
+
+  .cta-section { background: var(--sage); text-align: center; padding: 3rem 2rem; border-radius: 48px; margin: 2rem 0; color: white; }
+  .cta-section h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+  .join-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
+  .btn-wa, .btn-line { padding: 0.7rem 1.5rem; border-radius: 40px; border: none; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-wa { background: var(--whatsapp-green); color: white; }
+  .btn-line { background: var(--line-green); color: white; }
+
+  footer { background: #1A1208; color: #F5F0E8; padding: 3rem 5% 2rem; margin-top: 3rem; }
+  .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
+  .footer-col h4 { font-size: 1rem; margin-bottom: 1rem; color: var(--dusty); letter-spacing: 1px; }
   .footer-col ul { list-style: none; }
-  .footer-col ul li { margin-bottom: 0.6rem; }
-  .footer-col ul li a { color: rgba(245,240,232,0.7); text-decoration: none; font-size: 0.85rem; transition: 0.2s; cursor: pointer; }
+  .footer-col ul li { margin-bottom: 0.5rem; }
+  .footer-col ul li a { color: rgba(245,240,232,0.7); text-decoration: none; font-size: 0.85rem; cursor: pointer; transition: 0.2s; }
   .footer-col ul li a:hover { color: var(--terracotta); padding-left: 5px; }
-  .social-icons { display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
-  .social-icon { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: 0.2s; font-size: 1.2rem; }
+  .social-icons { display: flex; gap: 1rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
+  .social-icon { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: white; transition: 0.2s; cursor: pointer; font-size: 1.2rem; }
   .social-icon:hover { transform: translateY(-3px); }
-  .social-icon.instagram:hover { background: #E4405F; }
-  .social-icon.tiktok:hover { background: #000000; }
-  .social-icon.twitter:hover { background: #1DA1F2; }
+  .social-icon.instagram:hover { background: var(--instagram); }
+  .social-icon.tiktok:hover { background: var(--tiktok); }
+  .social-icon.twitter:hover { background: var(--twitter); }
   .social-icon.whatsapp:hover { background: var(--whatsapp-green); }
   .social-icon.line:hover { background: var(--line-green); }
-  .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; opacity: 0.6; }
-  @media (max-width: 768px) { .footer-container { grid-template-columns: 1fr; text-align: center; gap: 1.5rem; } .social-icons { justify-content: center; } }
+  .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.75rem; margin-top: 2rem; }
 
-  /* MODAL */
-  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); z-index: 1001; align-items: center; justify-content: center; }
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1001; align-items: center; justify-content: center; }
   .modal-overlay.active { display: flex; }
-  .modal-card { background: white; max-width: 500px; width: 90%; border-radius: 32px; padding: 2rem; max-height: 85vh; overflow-y: auto; position: relative; animation: modalFadeIn 0.3s ease; }
-  @keyframes modalFadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
-  .close-modal { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 50%; background: #f0f0f0; border: none; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
-  .close-modal:hover { background: #e0e0e0; transform: rotate(90deg); }
-  .fav-tabs { display: flex; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 2px solid #eee; padding-bottom: 0.5rem; flex-wrap: wrap; }
-  .fav-tab { background: none; border: none; padding: 0.5rem 1rem; font-size: 0.9rem; font-weight: 600; cursor: pointer; color: var(--text-muted); transition: 0.2s; }
+  .modal-card { background: white; max-width: 500px; width: 90%; border-radius: 28px; padding: 2rem; position: relative; max-height: 85vh; overflow-y: auto; }
+  .close-modal { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border-radius: 50%; background: #f0f0f0; border: none; cursor: pointer; }
+  .cart-item, .fav-item, .order-item { display: flex; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid #eee; align-items: center; flex-wrap: wrap; }
+  .cart-item-img, .fav-item-img { width: 65px; height: 65px; object-fit: cover; border-radius: 12px; }
+  .remove-item, .remove-fav { background: rgba(231,76,60,0.1); border: none; color: #e74c3c; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; }
+  .total-price { font-size: 1.2rem; font-weight: bold; margin-top: 1rem; text-align: right; border-top: 2px solid #eee; padding-top: 1rem; }
+  .checkout-btn { background: var(--sage); color: white; border: none; padding: 0.8rem; border-radius: 40px; width: 100%; margin-top: 1rem; cursor: pointer; font-weight: 600; }
+  .empty-msg { text-align: center; padding: 2rem; color: var(--text-muted); }
+  input, select { width: 100%; padding: 12px; margin: 8px 0; border-radius: 14px; border: 1px solid #ddd; }
+  .fav-tabs { display: flex; gap: 1rem; margin-bottom: 1rem; border-bottom: 2px solid #eee; }
+  .fav-tab { background: none; border: none; padding: 0.5rem 1rem; font-weight: 600; cursor: pointer; color: var(--text-muted); }
   .fav-tab.active { color: var(--terracotta); border-bottom: 2px solid var(--terracotta); }
-  .fav-item, .cart-item { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #eee; align-items: center; flex-wrap: wrap; }
-  .fav-item-img, .cart-item-img { width: 70px; height: 70px; object-fit: cover; border-radius: 16px; }
-  .fav-item-info, .cart-item-info { flex: 1; min-width: 120px; }
-  .fav-item-title, .cart-item-title { font-weight: 600; font-size: 0.95rem; }
-  .fav-item-price, .cart-item-price { color: var(--terracotta); font-size: 0.85rem; margin-top: 4px; }
-  .remove-fav, .remove-item { background: rgba(231,76,60,0.1); border: none; color: #e74c3c; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
-  .remove-fav:hover, .remove-item:hover { background: #e74c3c; color: white; }
-  .total-price { font-size: 1.3rem; font-weight: bold; margin-top: 1.5rem; text-align: right; border-top: 2px solid #eee; padding-top: 1rem; }
-  .checkout-btn { background: var(--sage); color: white; border: none; padding: 0.9rem; border-radius: 40px; width: 100%; margin-top: 1rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
-  .checkout-btn:hover { background: #5a8a5e; transform: translateY(-2px); }
-  .empty-msg { text-align: center; padding: 3rem 2rem; color: var(--text-muted); font-size: 0.95rem; }
-  input, select { width: 100%; padding: 12px; margin: 8px 0; border-radius: 16px; border: 1px solid #ddd; font-family: inherit; }
+  .payment-option { display: flex; align-items: center; gap: 1rem; padding: 0.8rem; border: 2px solid #ddd; border-radius: 16px; margin-bottom: 0.8rem; cursor: pointer; transition: 0.2s; }
+  .payment-option:hover { background: #f9f9f9; transform: translateX(4px); }
+  .payment-check { opacity: 0; transition: opacity 0.2s; margin-left: auto; color: var(--sage); font-size: 1.2rem; }
 
-  /* UPLOAD & PROFIL PAGE */
-  .upload-page, .profile-page { display: none; padding: 120px 5% 4rem; max-width: 800px; margin: 0 auto; min-height: 100vh; }
-  .profile-card { background: white; border-radius: 32px; padding: 2rem; text-align: center; margin-bottom: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-  .profile-avatar { width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; background: var(--terracotta); color: white; font-size: 3rem; overflow: hidden; cursor: pointer; transition: 0.2s; }
-  .profile-avatar:hover { opacity: 0.8; transform: scale(1.02); }
+  .upload-page, .profile-page { display: none; padding: 120px 5% 4rem; max-width: 800px; margin: 0 auto; }
+  .profile-card { background: white; border-radius: 28px; padding: 2rem; text-align: center; margin-bottom: 1.5rem; }
+  .profile-avatar { width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 1rem; background: var(--terracotta); display: flex; align-items: center; justify-content; center; color: white; font-size: 2.5rem; cursor: pointer; overflow: hidden; }
   .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
-  .profile-name { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
-  .profile-bio { color: var(--text-muted); margin-bottom: 1rem; }
-  .edit-profile-btn { background: var(--black); color: white; border: none; padding: 0.7rem 1.5rem; border-radius: 40px; cursor: pointer; font-weight: 500; transition: 0.2s; }
-  .edit-profile-btn:hover { transform: translateY(-2px); background: var(--brown); }
-  .edit-profile-form { display: none; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #eee; }
-  .image-preview { width: 100%; height: 200px; background: #f0eae2; border-radius: 24px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; overflow: hidden; }
-  .image-preview img { width: 100%; height: 100%; object-fit: contain; }
-  .post-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 1rem; }
-  @media (max-width: 500px) { .post-grid { grid-template-columns: repeat(2,1fr); } }
-  .post-item { aspect-ratio: 1/1; background: #ddd; border-radius: 16px; overflow: hidden; cursor: pointer; position: relative; }
-  .post-item img { width: 100%; height: 100%; object-fit: cover; }
-  .post-delete-btn { position: absolute; top: 5px; right: 5px; width: 28px; height: 28px; border-radius: 50%; background: rgba(231,76,60,0.9); color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; z-index: 3; }
-  .post-delete-btn:hover { transform: scale(1.05); background: #e74c3c; }
+  .image-preview { width: 100%; height: 150px; background: #f0eae2; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; overflow: hidden; }
+  .history-section { margin-top: 1rem; max-height: 400px; overflow-y: auto; }
+  .order-status { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: bold; margin-top: 0.5rem; }
+  .status-success { background: var(--sage); color: white; }
+  .status-pending { background: #f39c12; color: white; }
+  .order-id { font-weight: bold; color: var(--terracotta); font-size: 0.85rem; }
+  .order-date { font-size: 0.7rem; color: gray; margin: 5px 0; }
   #feed, #thrift { scroll-margin-top: 80px; }
 </style>
 </head>
 <body>
 
-<!-- NAVBAR -->
 <nav>
-  <a href="#" class="nav-logo" onclick="showHome(); return false;">Thrift<span>Fit</span></a>
+  <div class="nav-logo" onclick="showHome()">Thrift<span>Fit</span></div>
   <ul class="nav-links">
-    <li><a href="#" onclick="showHome(); return false;"><i class="fas fa-home"></i><span>Beranda</span></a></li>
-    <li><a href="#" id="inspirasiLink"><i class="fas fa-magic"></i><span>Inspirasi</span></a></li>
-    <li><a href="#" id="marketLink"><i class="fas fa-store"></i><span>Market</span></a></li>
-    <li><a href="#" onclick="showUploadPage(); return false;"><i class="fas fa-camera"></i><span>Upload</span></a></li>
-    <li><a href="#" id="profileNavLink"><i class="fas fa-user"></i><span>Profil</span></a></li>
+    <li><a onclick="showHome()"><i class="fas fa-home"></i><span>Beranda</span></a></li>
+    <li><a onclick="scrollToFeed()"><i class="fas fa-magic"></i><span>Inspirasi</span></a></li>
+    <li><a onclick="scrollToMarket()"><i class="fas fa-store"></i><span>Market</span></a></li>
+    <li><a onclick="showUploadPage()"><i class="fas fa-camera"></i><span>Upload</span></a></li>
+    <li><a onclick="showProfilePage()"><i class="fas fa-user"></i><span>Profil</span></a></li>
   </ul>
   <div class="nav-right">
     <button class="nav-icon-btn" onclick="openWishlistModal()"><i class="far fa-heart"></i><span class="badge" id="wishlistCount">0</span></button>
     <button class="nav-icon-btn" onclick="openCartModal()"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartCount">0</span></button>
     <div id="authButtons">
-      <button class="btn-outline" onclick="openLoginModal()"><i class="fas fa-sign-in-alt"></i> Masuk</button>
-      <button class="btn-fill" onclick="openRegisterModal()"><i class="fas fa-user-plus"></i> Daftar</button>
+      <button class="btn-outline" onclick="openLoginModal()">Masuk</button>
+      <button class="btn-fill" onclick="openRegisterModal()">Daftar</button>
     </div>
     <div id="userInfo" style="display:none; align-items: center; gap: 12px;">
-      <span id="userNameDisplay" style="font-weight: 500; font-size: 0.85rem;"></span>
-      <button class="btn-outline" onclick="logout()" style="padding: 0.35rem 1rem;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      <span id="userNameDisplay" style="font-weight: 500;"></span>
+      <button class="btn-outline" onclick="logout()" style="padding: 0.35rem 1rem;">Logout</button>
     </div>
   </div>
 </nav>
 
-<!-- HOME PAGE -->
 <div id="homePage">
   <div class="container">
     <section class="hero">
-      <div class="hero-left"><div class="hero-tag"><i class="fas fa-map-marker-alt"></i> Platform Fashion Indonesia</div><h1 class="hero-title">Temukan <em>Gaya</em><br>Thrift Terbaikmu</h1><p class="hero-desc">Eksplorasi outfit inspirasi dari komunitas lokal Indonesia, thrift pre-loved berkualitas.</p><div class="hero-actions"><button class="btn-big" onclick="scrollToFeed()"><i class="fas fa-compass"></i> Jelajahi</button><button class="btn-ghost" onclick="showUploadPage()"><i class="fas fa-upload"></i> Upload OOTD</button></div><div class="hero-stats"><div class="stat-item"><span class="stat-num">28K+</span><div class="stat-label">Outfit</div></div><div class="stat-item"><span class="stat-num">7.2K</span><div class="stat-label">Item</div></div><div class="stat-item"><span class="stat-num">15K</span><div class="stat-label">Member</div></div></div></div>
+      <div class="hero-left">
+        <div class="hero-tag"><i class="fas fa-map-marker-alt"></i> Platform Fashion Indonesia</div>
+        <h1 class="hero-title">Temukan <em>Gaya</em><br>Thrift Terbaikmu</h1>
+        <p class="hero-desc">Eksplorasi outfit inspirasi dari komunitas lokal Indonesia, thrift pre-loved berkualitas.</p>
+        <div class="hero-actions">
+          <button class="btn-big" onclick="scrollToFeed()"><i class="fas fa-compass"></i> Jelajahi</button>
+          <button class="btn-ghost" onclick="showUploadPage()" style="background:transparent; border:1px solid var(--black); padding:0.7rem 1.8rem; border-radius:40px; cursor:pointer;"><i class="fas fa-upload"></i> Upload OOTD</button>
+        </div>
+        <div class="hero-stats">
+          <div><span class="stat-num">28K+</span><div class="stat-label">Outfit</div></div>
+          <div><span class="stat-num">7.2K</span><div class="stat-label">Item</div></div>
+          <div><span class="stat-num">15K</span><div class="stat-label">Member</div></div>
+        </div>
+      </div>
       <div class="hero-right">
         <div class="collage-grid">
-          <div class="collage-item"><img class="collage-img" src="img/collage1.webp" alt="thrift" onerror="this.src='https://picsum.photos/id/20/400/500'"></div>
+           <div class="collage-item"><img class="collage-img" src="img/collage1.webp" alt="thrift" onerror="this.src='https://picsum.photos/id/20/400/500'"></div>
           <div class="collage-item"><img class="collage-img" src="img/kk.jpg" alt="vintage" onerror="this.src='https://picsum.photos/id/26/400/500'"></div>
           <div class="collage-item"><img class="collage-img" src="img/th2.jpg" alt="street" onerror="this.src='https://picsum.photos/id/30/400/500'"></div>
           <div class="collage-item"><img class="collage-img" src="img/th3.jpg" alt="aksesoris" onerror="this.src='https://picsum.photos/id/82/400/500'"></div>
@@ -231,61 +202,126 @@
       </div>
     </section>
   </div>
-  <div class="marquee-wrap"><div class="marquee-track"><span class="marquee-item"><i class="fas fa-tag"></i> Thrift Indonesia</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fas fa-camera"></i> OOTD Harian</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fas fa-heart"></i> Favorit Terpisah</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fas fa-leaf"></i> Sustainable Fashion</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fab fa-whatsapp"></i> Grup Komunitas</span><span class="marquee-dot"></span><span class="marquee-item"><i class="fab fa-line"></i> Grup LINE</span></div></div>
+
   <div class="container">
-    <section id="feed"><div class="section-header"><div><div class="section-eyebrow"><i class="fas fa-fire"></i> Inspirasi Harian</div><h2 style="font-family:'Playfair Display';">OOTD <em>Terbaru</em></h2></div></div><div class="ootd-grid" id="ootdGrid"></div></section>
-    <section id="thrift" style="background: var(--black); color: white; border-radius: 40px; padding: 2rem; margin: 2rem 0;"><div class="section-header"><div><div class="section-eyebrow" style="color:var(--dusty)"><i class="fas fa-tags"></i> Pre-loved Items</div><h2 style="font-family:'Playfair Display';">Thrift <em>Market</em></h2></div></div><div class="thrift-grid" id="thriftGrid"></div></section>
-    <div><div class="section-eyebrow"><i class="fas fa-chart-line"></i> Trending di Indonesia</div><div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem;"><span class="trend-tag">#ThriftJakarta</span><span class="trend-tag">#VintageBandung</span><span class="trend-tag">#OOTDSurabaya</span><span class="trend-tag">#PrelovedMalang</span><span class="trend-tag">#ThriftHemat</span><span class="trend-tag">#StyleIndonesia</span></div></div>
-    <div class="cta-section"><h2><i class="fas fa-users"></i> Bergabung dengan Komunitas ThriftFit</h2><p>Ikuti grup komunitas kami untuk mendapatkan inspirasi style terbaru, diskusi fashion, dan info thrift menarik setiap hari!</p><div class="join-buttons"><button class="btn-wa" onclick="openWACommunity()"><i class="fab fa-whatsapp"></i> Gabung Grup WhatsApp</button><button class="btn-line" onclick="openLineCommunity()"><i class="fab fa-line"></i> Gabung Grup LINE</button></div><p style="margin-top:1rem; font-size:0.8rem;">✨ Bergabung dengan 5.000+ pecinta thrift dari seluruh Indonesia ✨</p></div>
+    <section id="feed">
+      <div class="section-header">
+        <div class="section-eyebrow"><i class="fas fa-fire"></i> Inspirasi Harian</div>
+        <h2 class="section-title">OOTD <em>Terbaru</em></h2>
+      </div>
+      <div class="ootd-grid" id="ootdGrid"></div>
+    </section>
+
+    <section id="thrift" style="background: var(--black); border-radius: 40px; padding: 2rem; margin: 2rem 0;">
+      <div class="section-header">
+        <div class="section-eyebrow" style="color:var(--dusty)"><i class="fas fa-tags"></i> Pre-loved Items</div>
+        <h2 class="section-title" style="color:white;">Thrift <em style="color:var(--dusty);">Market</em></h2>
+      </div>
+      <div class="thrift-grid" id="thriftGrid"></div>
+    </section>
+
+    <div>
+      <div class="section-eyebrow"><i class="fas fa-chart-line"></i> Trending di Indonesia</div>
+      <div style="margin-top: 1rem;">
+        <span class="trend-tag">#ThriftJakarta</span>
+        <span class="trend-tag">#VintageBandung</span>
+        <span class="trend-tag">#OOTDSurabaya</span>
+        <span class="trend-tag">#ThriftHemat</span>
+        <span class="trend-tag">#StyleIndonesia</span>
+      </div>
+    </div>
+
+    <div class="cta-section">
+      <h2><i class="fas fa-users"></i> Bergabung dengan Komunitas ThriftFit</h2>
+      <p>Dapatkan inspirasi style terbaru setiap hari!</p>
+      <div class="join-buttons">
+        <button class="btn-wa" onclick="openWACommunity()"><i class="fab fa-whatsapp"></i> Grup WhatsApp</button>
+        <button class="btn-line" onclick="openLineCommunity()"><i class="fab fa-line"></i> Grup LINE</button>
+      </div>
+    </div>
   </div>
-  <footer><div class="footer-container"><div class="footer-brand"><a href="#" class="nav-logo" style="color:white;" onclick="showHome(); return false;">Thrift<span style="color:var(--terracotta);">Fit</span></a><p>Thrift fashion platform Indonesia. Temukan gaya unik, jual & beli preloved.</p><div class="social-icons"><a href="#" class="social-icon instagram" onclick="showToast('Instagram: @thriftfit.id')"><i class="fab fa-instagram"></i></a><a href="#" class="social-icon tiktok" onclick="showToast('TikTok: @thriftfit')"><i class="fab fa-tiktok"></i></a><a href="#" class="social-icon twitter" onclick="showToast('Twitter: @thriftfit')"><i class="fab fa-twitter"></i></a><a href="#" class="social-icon whatsapp" onclick="openWACommunity()"><i class="fab fa-whatsapp"></i></a><a href="#" class="social-icon line" onclick="openLineCommunity()"><i class="fab fa-line"></i></a></div></div><div class="footer-col"><h4>Platform</h4><ul><li><a href="#" onclick="scrollToFeed()">Inspirasi OOTD</a></li><li><a href="#" onclick="scrollToMarket()">Thrift Market</a></li><li><a href="#" onclick="showUploadPage()">Upload Outfit</a></li><li><a href="#" onclick="showProfilePage()">Profil Saya</a></li></ul></div><div class="footer-col"><h4>Komunitas</h4><ul><li><a href="#" onclick="openLineCommunity()">Grup LINE</a></li><li><a href="#" onclick="openWACommunity()">Grup WhatsApp</a></li><li><a href="#">Top Creators</a></li><li><a href="#">Challenges</a></li></ul></div><div class="footer-col"><h4>Tentang</h4><ul><li><a href="#">Tentang Kami</a></li><li><a href="#">Kebijakan Privasi</a></li><li><a href="#">Syarat & Ketentuan</a></li><li><a href="#">Kontak</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 ThriftFit — Thrift & Fashion Indonesia. #ThriftIndonesia</span></div></footer>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="nav-logo" style="color:white; font-size:1.3rem; cursor:pointer;" onclick="showHome()">Thrift<span style="color:var(--terracotta);">Fit</span></div>
+        <p style="margin-top:0.5rem; font-size:0.85rem; opacity:0.7;">Thrift fashion platform Indonesia. Temukan gaya unik, jual & beli preloved.</p>
+        <div class="social-icons">
+          <div class="social-icon instagram" onclick="openSocialMedia('instagram')"><i class="fab fa-instagram"></i></div>
+          <div class="social-icon tiktok" onclick="openSocialMedia('tiktok')"><i class="fab fa-tiktok"></i></div>
+          <div class="social-icon twitter" onclick="openSocialMedia('twitter')"><i class="fab fa-twitter"></i></div>
+          <div class="social-icon whatsapp" onclick="openWACommunity()"><i class="fab fa-whatsapp"></i></div>
+          <div class="social-icon line" onclick="openLineCommunity()"><i class="fab fa-line"></i></div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul><li><a onclick="scrollToFeed()">Inspirasi OOTD</a></li><li><a onclick="scrollToMarket()">Thrift Market</a></li><li><a onclick="showUploadPage()">Upload Outfit</a></li><li><a onclick="showProfilePage()">Profil Saya</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Komunitas</h4>
+        <ul><li><a onclick="openLineCommunity()">Grup LINE</a></li><li><a onclick="openWACommunity()">Grup WhatsApp</a></li><li><a onclick="openSocialMedia('instagram')">Instagram</a></li><li><a onclick="openSocialMedia('tiktok')">TikTok</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Tentang</h4>
+        <ul><li><a href="#">Tentang Kami</a></li><li><a href="#">Kebijakan Privasi</a></li><li><a href="#">Syarat & Ketentuan</a></li><li><a href="#">Kontak</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ThriftFit — Thrift & Fashion Indonesia. #ThriftIndonesia</span>
+    </div>
+  </footer>
 </div>
 
-<!-- UPLOAD PAGE -->
 <div id="uploadPage" class="upload-page">
-  <h2 style="font-family:'Playfair Display';"><i class="fas fa-cloud-upload-alt"></i> Upload OOTD-mu</h2>
-  <p>Bagikan gaya thrift favoritmu ke ribuan pengguna Indonesia.</p>
+  <h2>Upload OOTD</h2>
   <div class="profile-card">
-    <div class="image-preview" id="uploadPreview"><span><i class="fas fa-image"></i> Preview Foto</span></div>
-    <input type="file" id="uploadImageInput" accept="image/*" onchange="previewUploadImage(event)">
-    <input type="text" id="uploadCaption" placeholder="Cerita outfit ini...">
-    <select id="styleCategory"><option>Casual</option><option>Vintage</option><option>Streetwear</option></select>
-    <button class="btn-fill" onclick="uploadPost()"><i class="fas fa-paper-plane"></i> Posting OOTD</button>
+    <div class="image-preview" id="uploadPreview">📸 Preview</div>
+    <input type="file" id="uploadImageInput" accept="image/*">
+    <input type="text" id="uploadCaption" placeholder="Cerita outfit...">
+    <button class="btn-fill" style="width:100%; margin-top:1rem;" onclick="alert('Demo: Login dulu untuk upload')">Posting</button>
   </div>
-  <button onclick="showHome()" style="margin-top:1rem; background:none; border:none; color:var(--terracotta); cursor:pointer;"><i class="fas fa-arrow-left"></i> Kembali</button>
+  <button onclick="showHome()">← Kembali</button>
 </div>
 
-<!-- PROFIL PAGE -->
 <div id="profilePage" class="profile-page">
   <div class="profile-card">
-    <div class="profile-avatar" id="profileAvatar" onclick="document.getElementById('avatarInput').click()">
-      <i class="fas fa-user"></i>
-    </div>
-    <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="updateProfilePhoto(event)">
-    <div class="profile-name" id="profileName">Pengguna ThriftFit</div>
-    <div class="profile-bio" id="profileBio">Thrifter dari Indonesia | Hemat & Stylish</div>
-    <button class="edit-profile-btn" onclick="toggleEditProfile()"><i class="fas fa-edit"></i> Edit Profil</button>
-    <div id="editProfileForm" class="edit-profile-form">
-      <input type="text" id="editName" placeholder="Nama Lengkap">
-      <input type="text" id="editBio" placeholder="Bio">
-      <button class="btn-fill" onclick="saveProfile()">Simpan Perubahan</button>
-    </div>
+    <div class="profile-avatar" id="profileAvatar" onclick="document.getElementById('avatarInput').click()"><i class="fas fa-user"></i></div>
+    <input type="file" id="avatarInput" accept="image/*" style="display:none">
+    <div class="profile-name" id="profileName">Pengguna</div>
+    <div class="profile-bio" id="profileBio">Thrifter Indonesia</div>
+    <button class="edit-profile-btn" onclick="alert('Login dulu untuk edit profil')">Edit Profil</button>
   </div>
-  <h4><i class="fas fa-camera-retro"></i> Postingan Kamu</h4>
-  <div id="userPostsGrid" class="post-grid"></div>
-  <button onclick="showHome()" style="margin-top:2rem; background:none; border:none; color:var(--terracotta); cursor:pointer;"><i class="fas fa-home"></i> Kembali ke Beranda</button>
+  <div class="history-section">
+    <h4><i class="fas fa-history"></i> Riwayat Pemesanan</h4>
+    <div id="orderHistoryList"></div>
+  </div>
+  <button onclick="showHome()" style="margin-top:1rem;">← Kembali</button>
 </div>
 
-<!-- MODALS -->
-<div id="loginModal" class="modal-overlay"><div class="modal-card"><button class="close-modal" onclick="closeLoginModal()">✖</button><h2><i class="fas fa-door-open"></i> Masuk</h2><input type="email" id="loginEmail" placeholder="Email"><input type="password" id="loginPassword" placeholder="Password"><button class="btn-fill" style="width:100%; margin-top:1rem;" onclick="login()">Masuk</button><p style="text-align:center; margin-top:1rem;">Belum punya akun? <a href="#" onclick="closeLoginModal(); openRegisterModal();">Daftar Sekarang</a></p></div></div>
-<div id="registerModal" class="modal-overlay"><div class="modal-card"><button class="close-modal" onclick="closeRegisterModal()">✖</button><h2><i class="fas fa-user-plus"></i> Daftar Akun</h2><input type="text" id="regName" placeholder="Nama Lengkap"><input type="email" id="regEmail" placeholder="Email"><input type="password" id="regPassword" placeholder="Password (min. 4 karakter)"><button class="btn-fill" style="width:100%; margin-top:1rem;" onclick="register()">Daftar Gratis</button></div></div>
-<div id="wishlistModal" class="modal-overlay"><div class="modal-card"><button class="close-modal" onclick="closeWishlistModal()">✖</button><h3><i class="fas fa-heart" style="color:#e74c3c;"></i> Favorit Saya</h3><div class="fav-tabs"><button class="fav-tab active" onclick="switchFavTab('inspirasi')">Inspirasi OOTD</button><button class="fav-tab" onclick="switchFavTab('market')">Thrift Market</button></div><div id="favInspirasiList"></div><div id="favMarketList" style="display:none;"></div></div></div>
-<div id="cartModal" class="modal-overlay"><div class="modal-card"><button class="close-modal" onclick="closeCartModal()">✖</button><h3><i class="fas fa-shopping-bag"></i> Keranjang Belanja</h3><div id="cartItemsList"></div><div id="cartTotal" class="total-price"></div><button class="checkout-btn" onclick="checkout()"><i class="fas fa-credit-card"></i> Checkout</button></div></div>
+<div id="loginModal" class="modal-overlay"><div class="modal-card"><button class="close-modal" onclick="closeLoginModal()">✖</button><h2>Masuk</h2><input type="email" id="loginEmail" placeholder="Email"><input type="password" id="loginPassword" placeholder="Password"><button class="btn-fill" style="width:100%; margin-top:1rem;" onclick="login()">Masuk</button><p style="text-align:center; margin-top:1rem;"><a href="#" onclick="closeLoginModal(); openRegisterModal();">Daftar</a></p></div></div>
+<div id="registerModal" class="modal-overlay"><div class="modal-card"><button class="close-modal" onclick="closeRegisterModal()">✖</button><h2>Daftar</h2><input type="text" id="regName" placeholder="Nama"><input type="email" id="regEmail" placeholder="Email"><input type="password" id="regPassword" placeholder="Password"><button class="btn-fill" style="width:100%; margin-top:1rem;" onclick="register()">Daftar</button></div></div>
+<div id="wishlistModal" class="modal-overlay"><div class="modal-card"><button class="close-modal" onclick="closeWishlistModal()">✖</button><h3>Favorit Saya</h3><div class="fav-tabs"><button class="fav-tab active" onclick="switchFavTab('inspirasi')">Inspirasi</button><button class="fav-tab" onclick="switchFavTab('market')">Market</button></div><div id="favInspirasiList"></div><div id="favMarketList" style="display:none;"></div></div></div>
+<div id="cartModal" class="modal-overlay"><div class="modal-card"><button class="close-modal" onclick="closeCartModal()">✖</button><h3>Keranjang</h3><div id="cartItemsList"></div><div id="cartTotal"></div><button class="checkout-btn" onclick="checkout()">Checkout</button></div></div>
+<div id="paymentModal" class="modal-overlay"><div class="modal-card" style="max-width:450px;"><button class="close-modal" onclick="closePaymentModal()">✖</button><div id="paymentContent"></div></div></div>
 
 <script>
-  // ========== DATA ==========
- let defaultPosts = [
-  { id: 101, username: "@annisa.fit", avatar: "AF", caption: "Blazer thrift 35k dari Pasar Senen 🔥", likes: 342, imgUrl: "img/61d93b9f7d288df36c7fcb9c72ae2969.jpg" },
+// ========== MEDIA SOSIAL ==========
+function openSocialMedia(platform) {
+  const links = {
+    instagram: 'https://instagram.com/thriftfit.id',
+    tiktok: 'https://tiktok.com/@thriftfit',
+    twitter: 'https://twitter.com/thriftfit'
+  };
+  if (links[platform]) {
+    window.open(links[platform], '_blank');
+    showToast(`Membuka ${platform}`);
+  }
+}
+
+    // ========== DATA ==========
+  let postsData = [
+    { id: 101, username: "@annisa.fit", avatar: "AF", caption: "Blazer thrift 35k dari Pasar Senen 🔥", likes: 342, imgUrl: "img/61d93b9f7d288df36c7fcb9c72ae2969.jpg" },
   { id: 102, username: "@syafa.rani", avatar: "SR", caption: "Outer vintage kondisi mint full set ✨", likes: 518, imgUrl: "img/vintage.jpg" },
   { id: 103, username: "@rizky.drip", avatar: "RD", caption: "Full outfit thrift budget 200K 👔", likes: 891, imgUrl: "img/Fulloutfit.jpg" },
   { id: 104, username: "@mira.kece", avatar: "MK", caption: "Boho vibes dari thrift Bandung 🌿", likes: 276, imgUrl: "img/aefc0abee45b401278f7fd584c83b61d.jpg" },
@@ -293,9 +329,7 @@
   { id: 106, username: "@syifa.rati", avatar: "SR", caption: "Outer vintage full set ✨", likes: 518, imgUrl: "img/lk.jpg" },
   { id: 107, username: "@rizz.drip", avatar: "RD", caption: "Full outfit thrift budget 150K 👔", likes: 891, imgUrl: "img/88b88891e9acda3d2ea4b907cd5ce3a1.jpg" },
   { id: 108, username: "@zara.lee", avatar: "ZL", caption: "Kemeja green avocado dari thrift malang 🌿", likes: 276, imgUrl: "img/inspo.jpg" }
-];
-  
-  let postsData = [];
+  ];
   
   const thriftItems = [
   { id: 1, name: "Oversized Blazer Brown", brand: "Zara", price: 175000, original: 450000, imgUrl: "img/outer.jpg" },
@@ -315,419 +349,369 @@
   { id: 15, name: "Chunky Gold Hoops", brand: "Bougieboutiquee", price: 500000, original: 2700000, imgUrl: "img/5d077f45ded0b8bb5797a79de6942672.jpg" },
 ];
 
-  let currentUser = null;
-  let favInspirasi = [];
-  let favMarket = [];
-  let cart = [];
-  let userPosts = [];
-  let tempUploadImage = null;
+let currentUser = null;
+let cart = [];
+let favInspirasi = [];
+let favMarket = [];
+let orderHistory = [];
 
-  // Load posts from localStorage or use default
-  function loadPostsFromStorage() {
-  const storedPosts = localStorage.getItem('thriftfit_all_posts');
+function showToast(msg) { alert(msg); }
 
-  if (storedPosts) {
-    // Ambil data lama
-    let savedPosts = JSON.parse(storedPosts);
-
-    // Gabungkan default + yang lama (biar update)
-    const defaultIds = defaultPosts.map(p => p.id);
-
-    // Ambil yang bukan default (post user)
-    const userPostsOnly = savedPosts.filter(p => !defaultIds.includes(p.id));
-
-    // Gabung ulang: default terbaru + post user
-    postsData = [...defaultPosts, ...userPostsOnly];
-
-  } else {
-    postsData = [...defaultPosts];
-  }
-
-  // simpan ulang biar ke-update
-  saveAllPostsToStorage();
+function updateBadges() {
+  const wlCount = document.getElementById('wishlistCount');
+  const cartCount = document.getElementById('cartCount');
+  if (wlCount) wlCount.innerText = favInspirasi.length + favMarket.length;
+  if (cartCount) cartCount.innerText = cart.reduce((s, i) => s + i.quantity, 0);
 }
-  
-  function saveAllPostsToStorage() {
-    localStorage.setItem('thriftfit_all_posts', JSON.stringify(postsData));
-  }
-  
-  function saveSinglePost(post) {
-    postsData.unshift(post);
-    saveAllPostsToStorage();
-  }
-  
-  function deletePostFromStorage(postId) {
-    postsData = postsData.filter(post => post.id !== postId);
-    saveAllPostsToStorage();
-  }
 
-  function loadUserData() {
-    const savedUser = localStorage.getItem('thriftfit_user');
-    if (savedUser) { 
-      currentUser = JSON.parse(savedUser); 
-      favInspirasi = currentUser.favInspirasi || []; 
-      favMarket = currentUser.favMarket || []; 
-      cart = currentUser.cart || [];
-      userPosts = currentUser.userPosts || [];
-      updateUIAfterLogin(); 
-    }
-    updateBadges(); 
-    loadPostsFromStorage();
-    renderOOTD(); 
-    renderThriftGrid();
-    renderUserPosts();
-  }
-  
-  function saveUserData() { 
-    if (currentUser) { 
-      currentUser.favInspirasi = favInspirasi; 
-      currentUser.favMarket = favMarket; 
-      currentUser.cart = cart;
-      currentUser.userPosts = userPosts;
-      localStorage.setItem('thriftfit_user', JSON.stringify(currentUser)); 
-      const users = JSON.parse(localStorage.getItem('thriftfit_users') || '[]'); 
-      const idx = users.findIndex(u => u.email === currentUser.email); 
-      if (idx !== -1) users[idx] = { ...currentUser, password: users[idx].password }; 
-      localStorage.setItem('thriftfit_users', JSON.stringify(users)); 
-    } 
-  }
-  
-  function updateUIAfterLogin() { 
-    if (currentUser) { 
-      document.getElementById('authButtons').style.display = 'none'; 
-      document.getElementById('userInfo').style.display = 'flex'; 
-      document.getElementById('userNameDisplay').innerText = currentUser.name.split(' ')[0]; 
-      document.getElementById('profileName').innerText = currentUser.name; 
-      document.getElementById('profileBio').innerText = currentUser.bio || 'Thrifter dari Indonesia | Hemat & Stylish'; 
-      if (currentUser.avatar) { 
-        document.getElementById('profileAvatar').innerHTML = `<img src="${currentUser.avatar}">`; 
-      } else { 
-        document.getElementById('profileAvatar').innerHTML = '<i class="fas fa-user"></i>'; 
-      }
-      renderUserPosts();
-    } else { 
-      document.getElementById('authButtons').style.display = 'flex'; 
-      document.getElementById('userInfo').style.display = 'none'; 
-      document.getElementById('profileAvatar').innerHTML = '<i class="fas fa-user"></i>'; 
-    } 
-  }
+function loadOrderHistory() {
+  const saved = localStorage.getItem('thriftfit_orders_' + (currentUser?.email || ''));
+  if (saved) orderHistory = JSON.parse(saved);
+  else orderHistory = [];
+  renderOrderHistory();
+}
 
-  function renderUserPosts() {
-    const container = document.getElementById('userPostsGrid');
-    if (!container) return;
-    if (!currentUser || userPosts.length === 0) {
-      container.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:var(--text-muted);">Belum ada postingan. Upload OOTD pertama kamu!</p>';
-    } else {
-      container.innerHTML = userPosts.map((post, idx) => `
-        <div class="post-item" style="position: relative;">
-          <img src="${post.imgUrl}" alt="post" onerror="this.src='https://picsum.photos/200/200?random=${idx}'" onclick="alert('${post.caption.replace(/'/g, "\\'")}')">
-          <button class="post-delete-btn" onclick="event.stopPropagation(); deleteUserPost(${post.id})"><i class="fas fa-trash"></i></button>
+function saveOrderHistory() {
+  if (currentUser) localStorage.setItem('thriftfit_orders_' + currentUser.email, JSON.stringify(orderHistory));
+}
+
+function addOrderToHistory(order) {
+  orderHistory.unshift(order);
+  saveOrderHistory();
+  renderOrderHistory();
+}
+
+function renderOrderHistory() {
+  const container = document.getElementById('orderHistoryList');
+  if (!container) return;
+  if (!orderHistory || orderHistory.length === 0) {
+    container.innerHTML = '<div class="empty-msg">Belum ada riwayat pemesanan</div>';
+    return;
+  }
+  container.innerHTML = orderHistory.map(order => `
+    <div class="order-item">
+      <div class="order-id"><i class="fas fa-receipt"></i> ${order.id}</div>
+      <div class="order-date"><i class="far fa-calendar-alt"></i> ${order.date}</div>
+      <div>Total: <strong style="color:var(--terracotta);">Rp ${order.total.toLocaleString()}</strong></div>
+      <div>Metode: ${order.paymentMethod}</div>
+      <div class="order-status status-success">${order.status}</div>
+      <details style="margin-top: 8px;">
+        <summary style="cursor:pointer; color:var(--terracotta); font-size:0.8rem;">Detail Item (${order.items.length} produk)</summary>
+        <div style="margin-top: 8px; padding-left: 8px;">
+          ${order.items.map(item => `<p style="font-size:0.8rem;">• ${item.name} x${item.quantity} - Rp ${(item.price * item.quantity).toLocaleString()}</p>`).join('')}
         </div>
-      `).join('');
+      </details>
+    </div>
+  `).join('');
+}
+
+function showPaymentModal() {
+  if (cart.length === 0) { showToast('Keranjang kosong!'); return; }
+  const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  const modal = document.getElementById('paymentModal');
+  const content = document.getElementById('paymentContent');
+  content.innerHTML = `
+    <h2 style="margin-bottom:1rem;"><i class="fas fa-credit-card"></i> Metode Pembayaran</h2>
+    <div style="background:#f5f5f5; padding:1rem; border-radius:16px; margin-bottom:1.5rem;">
+      <p>Total Belanja:</p>
+      <p style="font-size:1.5rem; color:var(--terracotta); font-weight:bold;">Rp ${total.toLocaleString()}</p>
+    </div>
+    <div class="payment-option" onclick="selectPayment('qris')">
+      <i class="fas fa-qrcode" style="font-size:1.5rem; color:var(--sage);"></i>
+      <div><strong>QRIS</strong><br><small>Scan via GoPay, OVO, DANA</small></div>
+      <span class="payment-check">✓</span>
+    </div>
+    <div class="payment-option" onclick="selectPayment('bank')">
+      <i class="fas fa-university" style="font-size:1.5rem; color:var(--terracotta);"></i>
+      <div><strong>Transfer Bank</strong><br><small>BCA, Mandiri, BNI, BRI</small></div>
+      <span class="payment-check">✓</span>
+    </div>
+    <div class="payment-option" onclick="selectPayment('cod')">
+      <i class="fas fa-truck" style="font-size:1.5rem; color:var(--terracotta);"></i>
+      <div><strong>COD (Bayar di Tempat)</strong><br><small>Bayar saat barang diterima</small></div>
+      <span class="payment-check">✓</span>
+    </div>
+    <div id="paymentDetail" style="display:none; background:#f9f9f9; padding:1rem; border-radius:16px; margin:1rem 0;"></div>
+    <button id="confirmPayBtn" class="btn-fill" style="width:100%;" onclick="processPayment()" disabled>Konfirmasi Pembayaran</button>
+  `;
+  modal.classList.add('active');
+  window.selectedPayment = null;
+}
+
+function selectPayment(method) {
+  window.selectedPayment = method;
+  const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  document.querySelectorAll('.payment-option').forEach(opt => {
+    opt.style.borderColor = '#ddd';
+    opt.querySelector('.payment-check').style.opacity = '0';
+  });
+  const options = document.querySelectorAll('.payment-option');
+  let idx = method === 'qris' ? 0 : method === 'bank' ? 1 : 2;
+  options[idx].style.borderColor = 'var(--sage)';
+  options[idx].querySelector('.payment-check').style.opacity = '1';
+  
+  const detailDiv = document.getElementById('paymentDetail');
+  const confirmBtn = document.getElementById('confirmPayBtn');
+  if (method === 'qris') {
+    detailDiv.style.display = 'block';
+    detailDiv.innerHTML = `<p><strong>Scan QRIS:</strong></p><div style="text-align:center;"><div style="width:100px;height:100px;background:white;margin:0 auto;border:1px solid #ddd;border-radius:16px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-qrcode" style="font-size:3rem;"></i></div><p>Total: Rp ${total.toLocaleString()}</p></div>`;
+    confirmBtn.disabled = false;
+  } else if (method === 'bank') {
+    detailDiv.style.display = 'block';
+    detailDiv.innerHTML = `<p><strong>Transfer ke:</strong></p><p>BCA: 1234567890 a.n ThriftFit</p><p>Mandiri: 9876543210 a.n ThriftFit</p><p><strong>Total: Rp ${total.toLocaleString()}</strong></p>`;
+    confirmBtn.disabled = false;
+  } else if (method === 'cod') {
+    detailDiv.style.display = 'block';
+    detailDiv.innerHTML = `<p><strong>COD (Cash on Delivery)</strong></p><p>✓ Bayar saat barang diterima</p><p>✓ Siapkan uang pas</p><p><strong>Total: Rp ${total.toLocaleString()}</strong></p>`;
+    confirmBtn.disabled = false;
+  }
+}
+
+function closePaymentModal() { document.getElementById('paymentModal').classList.remove('active'); }
+
+function processPayment() {
+  if (!window.selectedPayment) return;
+  const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  const methodName = window.selectedPayment === 'qris' ? 'QRIS' : window.selectedPayment === 'bank' ? 'Transfer Bank' : 'COD';
+  const orderId = 'TRF-' + Date.now();
+  const newOrder = {
+    id: orderId,
+    date: new Date().toLocaleString('id-ID'),
+    items: [...cart],
+    total: total,
+    paymentMethod: methodName,
+    status: 'Selesai'
+  };
+  addOrderToHistory(newOrder);
+  showToast(`✅ Pesanan #${orderId} berhasil! Terima kasih sudah berbelanja.`);
+  cart = [];
+  saveUserData();
+  updateBadges();
+  closePaymentModal();
+  closeCartModal();
+}
+
+function renderOOTD() {
+  const grid = document.getElementById('ootdGrid');
+  if (grid) grid.innerHTML = postsData.map(post => `
+    <div class="ootd-card">
+      <div class="card-img"><img src="${post.imgUrl}"></div>
+      <div class="card-info">
+        <div style="display:flex; gap:8px; align-items:center;"><div class="avatar">${post.avatar}</div><strong>${post.username}</strong></div>
+        <p style="margin-top:8px;">${post.caption}</p><div class="post-stats"><i class="fas fa-heart"></i> ${post.likes}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderThriftGrid() {
+  const grid = document.getElementById('thriftGrid');
+  if (grid) grid.innerHTML = thriftItems.map(item => `
+    <div class="thrift-card">
+      <div class="card-img"><img src="${item.imgUrl}"></div>
+      <div class="card-info">
+        <div class="brand">${item.brand}</div>
+        <div class="product-name">${item.name}</div>
+        <div class="price"><span>Rp${item.original.toLocaleString()}</span>Rp${item.price.toLocaleString()}</div>
+        <button class="btn-fill" style="width:100%; margin-top:0.5rem;" onclick="addToCart(${item.id})"><i class="fas fa-shopping-cart"></i> Beli</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCartModal() {
+  const container = document.getElementById('cartItemsList');
+  if (cart.length === 0) { container.innerHTML = '<div class="empty-msg">Keranjang kosong</div>'; document.getElementById('cartTotal').innerHTML = ''; return; }
+  let total = 0;
+  container.innerHTML = cart.map(item => { total += item.price * item.quantity; return `<div class="cart-item"><img src="${item.imgUrl}" class="cart-item-img"><div style="flex:1;"><strong>${item.name}</strong><br>Rp${item.price.toLocaleString()} x${item.quantity}</div><button class="remove-item" onclick="removeFromCart(${item.id})"><i class="fas fa-times"></i></button></div>`; }).join('');
+  document.getElementById('cartTotal').innerHTML = `Total: Rp${total.toLocaleString()}`;
+}
+
+function renderWishlistModal() {
+  const inspContainer = document.getElementById('favInspirasiList');
+  const marketContainer = document.getElementById('favMarketList');
+  const inspItems = favInspirasi.map(id => postsData.find(p => p.id === id)).filter(p => p);
+  const marketItems = favMarket.map(id => thriftItems.find(i => i.id === id)).filter(i => i);
+  inspContainer.innerHTML = inspItems.length ? inspItems.map(item => `<div class="fav-item"><img src="${item.imgUrl}" class="fav-item-img"><div><strong>${item.username}</strong><br>${item.caption.substring(0,50)}</div><button class="remove-fav" onclick="toggleFavInspirasi(${item.id})"><i class="fas fa-times"></i></button></div>`).join('') : '<div class="empty-msg">Belum ada favorit inspirasi</div>';
+  marketContainer.innerHTML = marketItems.length ? marketItems.map(item => `<div class="fav-item"><img src="${item.imgUrl}" class="fav-item-img"><div><strong>${item.name}</strong><br>Rp${item.price.toLocaleString()}</div><button class="remove-fav" onclick="toggleFavMarket(${item.id})"><i class="fas fa-times"></i></button></div>`).join('') : '<div class="empty-msg">Belum ada favorit market</div>';
+}
+
+function toggleFavInspirasi(id) {
+  if (!currentUser) { showToast('Login dulu!'); openLoginModal(); return; }
+  if (favInspirasi.includes(id)) favInspirasi = favInspirasi.filter(i => i !== id);
+  else favInspirasi.push(id);
+  updateBadges();
+  if (document.getElementById('wishlistModal').classList.contains('active')) renderWishlistModal();
+}
+
+function toggleFavMarket(id) {
+  if (!currentUser) { showToast('Login dulu!'); openLoginModal(); return; }
+  if (favMarket.includes(id)) favMarket = favMarket.filter(i => i !== id);
+  else favMarket.push(id);
+  updateBadges();
+  if (document.getElementById('wishlistModal').classList.contains('active')) renderWishlistModal();
+}
+
+let currentFavTab = 'inspirasi';
+function switchFavTab(tab) {
+  currentFavTab = tab;
+  document.querySelectorAll('.fav-tab').forEach(btn => btn.classList.remove('active'));
+  if (tab === 'inspirasi') {
+    document.querySelector('.fav-tab:first-child').classList.add('active');
+    document.getElementById('favInspirasiList').style.display = 'block';
+    document.getElementById('favMarketList').style.display = 'none';
+  } else {
+    document.querySelector('.fav-tab:last-child').classList.add('active');
+    document.getElementById('favInspirasiList').style.display = 'none';
+    document.getElementById('favMarketList').style.display = 'block';
+  }
+  renderWishlistModal();
+}
+
+function addToCart(id) {
+  if (!currentUser) { showToast('Login dulu!'); openLoginModal(); return; }
+  const item = thriftItems.find(i => i.id === id);
+  const existing = cart.find(i => i.id === id);
+  if (existing) existing.quantity++;
+  else cart.push({ ...item, quantity: 1 });
+  saveUserData();
+  updateBadges();
+  showToast(`${item.name} ditambahkan ke keranjang`);
+}
+
+function removeFromCart(id) { 
+  cart = cart.filter(i => i.id !== id); 
+  saveUserData();
+  updateBadges();
+  if (document.getElementById('cartModal').classList.contains('active')) renderCartModal(); 
+}
+
+function checkout() { 
+  if (cart.length > 0) showPaymentModal();
+  else showToast('Keranjang kosong!'); 
+}
+
+function saveUserData() {
+  if (currentUser) {
+    currentUser.cart = cart;
+    currentUser.favInspirasi = favInspirasi;
+    currentUser.favMarket = favMarket;
+    localStorage.setItem('thriftfit_user_' + currentUser.email, JSON.stringify(currentUser));
+  }
+}
+
+function loadUserData() {
+  const email = localStorage.getItem('thriftfit_current_user');
+  if (email) {
+    const saved = localStorage.getItem('thriftfit_user_' + email);
+    if (saved) {
+      currentUser = JSON.parse(saved);
+      cart = currentUser.cart || [];
+      favInspirasi = currentUser.favInspirasi || [];
+      favMarket = currentUser.favMarket || [];
+      document.getElementById('authButtons').style.display = 'none';
+      document.getElementById('userInfo').style.display = 'flex';
+      document.getElementById('userNameDisplay').innerText = currentUser.name.split(' ')[0];
+      document.getElementById('profileName').innerText = currentUser.name;
+      loadOrderHistory();
     }
   }
-  
-  function deleteUserPost(postId) {
-    if (!currentUser) return;
-    if (confirm('Hapus postingan ini?')) {
-      // Hapus dari userPosts
-      userPosts = userPosts.filter(post => post.id !== postId);
-      // Hapus dari postsData global
-      deletePostFromStorage(postId);
-      // Hapus dari favorit jika ada
-      if (favInspirasi.includes(postId)) {
-        favInspirasi = favInspirasi.filter(id => id !== postId);
-      }
-      saveUserData();
-      renderOOTD();
-      renderUserPosts();
-      updateBadges();
-      showToast('Postingan berhasil dihapus!');
-    }
+  updateBadges();
+  renderOOTD();
+  renderThriftGrid();
+}
+
+function register() {
+  const name = document.getElementById('regName').value, email = document.getElementById('regEmail').value, password = document.getElementById('regPassword').value;
+  if (!name || !email || !password) { showToast('Isi semua data!'); return; }
+  localStorage.setItem('thriftfit_user_' + email, JSON.stringify({ name, email, password, cart: [], favInspirasi: [], favMarket: [] }));
+  showToast('Pendaftaran berhasil! Silakan login.');
+  closeRegisterModal(); openLoginModal();
+}
+
+function login() {
+  const email = document.getElementById('loginEmail').value, password = document.getElementById('loginPassword').value;
+  const saved = localStorage.getItem('thriftfit_user_' + email);
+  if (!saved) { showToast('Email tidak terdaftar!'); return; }
+  const user = JSON.parse(saved);
+  if (user.password !== password) { showToast('Password salah!'); return; }
+  currentUser = user;
+  cart = currentUser.cart || [];
+  favInspirasi = currentUser.favInspirasi || [];
+  favMarket = currentUser.favMarket || [];
+  localStorage.setItem('thriftfit_current_user', email);
+  document.getElementById('authButtons').style.display = 'none';
+  document.getElementById('userInfo').style.display = 'flex';
+  document.getElementById('userNameDisplay').innerText = currentUser.name.split(' ')[0];
+  document.getElementById('profileName').innerText = currentUser.name;
+  loadOrderHistory();
+  updateBadges();
+  showToast(`Selamat datang, ${currentUser.name}!`);
+  closeLoginModal();
+  renderOOTD();
+  renderThriftGrid();
+}
+
+function logout() {
+  currentUser = null;
+  cart = [];
+  favInspirasi = [];
+  favMarket = [];
+  localStorage.removeItem('thriftfit_current_user');
+  document.getElementById('authButtons').style.display = 'flex';
+  document.getElementById('userInfo').style.display = 'none';
+  showToast('Logout berhasil');
+  showHome();
+}
+
+function openLoginModal() { document.getElementById('loginModal').classList.add('active'); }
+function closeLoginModal() { document.getElementById('loginModal').classList.remove('active'); }
+function openRegisterModal() { document.getElementById('registerModal').classList.add('active'); }
+function closeRegisterModal() { document.getElementById('registerModal').classList.remove('active'); }
+function openCartModal() { renderCartModal(); document.getElementById('cartModal').classList.add('active'); }
+function closeCartModal() { document.getElementById('cartModal').classList.remove('active'); }
+function openWishlistModal() { if (!currentUser) { showToast('Login dulu!'); openLoginModal(); return; } renderWishlistModal(); document.getElementById('wishlistModal').classList.add('active'); }
+function closeWishlistModal() { document.getElementById('wishlistModal').classList.remove('active'); }
+function openLineCommunity() { window.open('https://line.me/R/ti/g/thriftfit', '_blank'); showToast('Membuka LINE'); }
+function openWACommunity() { window.open('https://chat.whatsapp.com/thriftfit', '_blank'); showToast('Membuka WhatsApp'); }
+
+function showHome() {
+  document.getElementById('homePage').style.display = 'block';
+  document.getElementById('uploadPage').style.display = 'none';
+  document.getElementById('profilePage').style.display = 'none';
+  renderOOTD();
+  renderThriftGrid();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showUploadPage() {
+  if (!currentUser) { showToast('Login dulu!'); openLoginModal(); return; }
+  document.getElementById('homePage').style.display = 'none';
+  document.getElementById('uploadPage').style.display = 'block';
+  document.getElementById('profilePage').style.display = 'none';
+}
+
+function showProfilePage() {
+  if (!currentUser) { showToast('Login dulu!'); openLoginModal(); return; }
+  document.getElementById('homePage').style.display = 'none';
+  document.getElementById('uploadPage').style.display = 'none';
+  document.getElementById('profilePage').style.display = 'block';
+  renderOrderHistory();
+}
+
+function scrollToFeed() { showHome(); setTimeout(() => { const feed = document.getElementById('feed'); if (feed) feed.scrollIntoView({ behavior: 'smooth' }); }, 100); }
+function scrollToMarket() { showHome(); setTimeout(() => { const market = document.getElementById('thrift'); if (market) market.scrollIntoView({ behavior: 'smooth' }); }, 100); }
+
+loadUserData();
+renderOOTD();
+renderThriftGrid();
+showHome();
+
+window.onclick = function(e) {
+  if (e.target.classList && e.target.classList.contains('modal-overlay')) {
+    e.target.classList.remove('active');
   }
-  
-  function previewUploadImage(event) {
-    const file = event.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        tempUploadImage = e.target.result;
-        const preview = document.getElementById('uploadPreview');
-        preview.innerHTML = `<img src="${tempUploadImage}" style="width:100%; height:100%; object-fit:cover;">`;
-      };
-      reader.readAsDataURL(file);
-    }
-  }
-  
-  function uploadPost() {
-    if (!currentUser) { showToast('Login dulu untuk upload!', '#e74c3c'); return; }
-    if (!tempUploadImage) { showToast('Pilih foto dulu!', '#e74c3c'); return; }
-    const caption = document.getElementById('uploadCaption').value;
-    if (!caption) { showToast('Tulis cerita outfitmu!', '#e74c3c'); return; }
-    
-    const newPost = {
-      id: Date.now(),
-      username: '@' + currentUser.name.toLowerCase().replace(/\s/g, ''),
-      avatar: currentUser.name.charAt(0).toUpperCase(),
-      caption: caption,
-      likes: 0,
-      imgUrl: tempUploadImage
-    };
-    
-    // Save to global posts
-    saveSinglePost(newPost);
-    // Save to user posts
-    userPosts.unshift(newPost);
-    saveUserData();
-    renderOOTD();
-    renderUserPosts();
-    
-    document.getElementById('uploadImageInput').value = '';
-    document.getElementById('uploadCaption').value = '';
-    tempUploadImage = null;
-    document.getElementById('uploadPreview').innerHTML = '<span><i class="fas fa-image"></i> Preview Foto</span>';
-    
-    showToast('OOTD berhasil diupload!');
-    showHome();
-  }
-  
-  function updateProfilePhoto(e) { 
-    if (!currentUser) { showToast('Login dulu!', '#e74c3c'); return; } 
-    const file = e.target.files[0]; 
-    if (file) { 
-      const reader = new FileReader(); 
-      reader.onload = function(ev) { 
-        currentUser.avatar = ev.target.result; 
-        saveUserData(); 
-        updateUIAfterLogin(); 
-        showToast('Foto profil berhasil diupdate!'); 
-      }; 
-      reader.readAsDataURL(file); 
-    } 
-  }
-  
-  function register() { 
-    const name = document.getElementById('regName').value, 
-          email = document.getElementById('regEmail').value, 
-          password = document.getElementById('regPassword').value; 
-    if (!name || !email || !password) { showToast('Isi semua data!', '#e74c3c'); return; } 
-    if (password.length < 4) { showToast('Password minimal 4 karakter!', '#e74c3c'); return; } 
-    const users = JSON.parse(localStorage.getItem('thriftfit_users') || '[]'); 
-    if (users.find(u => u.email === email)) { showToast('Email sudah terdaftar!', '#e74c3c'); return; } 
-    users.push({ name, email, password, bio: 'Thrifter dari Indonesia | Hemat & Stylish', avatar: null, favInspirasi: [], favMarket: [], cart: [], userPosts: [] }); 
-    localStorage.setItem('thriftfit_users', JSON.stringify(users)); 
-    showToast('Pendaftaran berhasil! Silakan login.', '#7A9E7E'); 
-    closeRegisterModal(); 
-    openLoginModal(); 
-  }
-  
-  function login() { 
-    const email = document.getElementById('loginEmail').value, 
-          password = document.getElementById('loginPassword').value; 
-    const users = JSON.parse(localStorage.getItem('thriftfit_users') || '[]'); 
-    const user = users.find(u => u.email === email && u.password === password); 
-    if (!user) { showToast('Email atau password salah!', '#e74c3c'); return; } 
-    currentUser = { ...user }; 
-    favInspirasi = currentUser.favInspirasi || []; 
-    favMarket = currentUser.favMarket || []; 
-    cart = currentUser.cart || [];
-    userPosts = currentUser.userPosts || [];
-    saveUserData(); 
-    updateUIAfterLogin(); 
-    closeLoginModal(); 
-    loadPostsFromStorage();
-    renderOOTD(); 
-    renderThriftGrid();
-    showToast(`Selamat datang, ${currentUser.name}!`); 
-  }
-  
-  function logout() { 
-    currentUser = null; 
-    favInspirasi = []; 
-    favMarket = []; 
-    cart = [];
-    userPosts = [];
-    localStorage.removeItem('thriftfit_user'); 
-    loadPostsFromStorage();
-    updateUIAfterLogin(); 
-    updateBadges(); 
-    renderOOTD(); 
-    renderThriftGrid(); 
-    showToast('Anda telah logout'); 
-    showHome(); 
-  }
-  
-  function toggleEditProfile() { 
-    if (!currentUser) { showToast('Login dulu!', '#e74c3c'); return; } 
-    const form = document.getElementById('editProfileForm'); 
-    form.style.display = form.style.display === 'none' ? 'block' : 'none'; 
-    document.getElementById('editName').value = currentUser?.name || ''; 
-    document.getElementById('editBio').value = currentUser?.bio || ''; 
-  }
-  
-  function saveProfile() { 
-    if (!currentUser) return; 
-    currentUser.name = document.getElementById('editName').value; 
-    currentUser.bio = document.getElementById('editBio').value; 
-    saveUserData(); 
-    updateUIAfterLogin(); 
-    document.getElementById('editProfileForm').style.display = 'none'; 
-    showToast('Profil berhasil diupdate!'); 
-  }
-  
-  function toggleFavInspirasi(id) { 
-    if (!currentUser) { showToast('Login dulu!', '#e74c3c'); return; } 
-    if (favInspirasi.includes(id)) favInspirasi = favInspirasi.filter(i => i !== id); 
-    else favInspirasi.push(id); 
-    saveUserData(); 
-    updateBadges(); 
-    renderOOTD(); 
-    if (document.getElementById('wishlistModal').classList.contains('active')) renderWishlistModal(); 
-  }
-  
-  function toggleFavMarket(id) { 
-    if (!currentUser) { showToast('Login dulu!', '#e74c3c'); return; } 
-    if (favMarket.includes(id)) favMarket = favMarket.filter(i => i !== id); 
-    else favMarket.push(id); 
-    saveUserData(); 
-    updateBadges(); 
-    renderThriftGrid(); 
-    if (document.getElementById('wishlistModal').classList.contains('active')) renderWishlistModal(); 
-  }
-  
-  function isFavInspirasi(id) { return favInspirasi.includes(id); }
-  function isFavMarket(id) { return favMarket.includes(id); }
-  function isOwnPost(username) { return currentUser && ('@' + currentUser.name.toLowerCase().replace(/\s/g, '') === username); }
-  
-  function addToCart(id) { 
-    if (!currentUser) { showToast('Login dulu!', '#e74c3c'); return; } 
-    const item = thriftItems.find(i => i.id === id); 
-    if (!item) return; 
-    const existing = cart.find(i => i.id === id); 
-    if (existing) existing.quantity++; 
-    else cart.push({ ...item, quantity: 1 }); 
-    saveUserData(); 
-    updateBadges(); 
-    showToast(`${item.name} ditambahkan ke keranjang 🛒`); 
-  }
-  
-  function removeFromCart(id) { 
-    cart = cart.filter(i => i.id !== id); 
-    saveUserData(); 
-    updateBadges(); 
-    if (document.getElementById('cartModal').classList.contains('active')) renderCartModal(); 
-  }
-  
-  function checkout() { 
-    if (cart.length > 0) { 
-      showToast('Checkout berhasil! Terima kasih sudah berbelanja'); 
-      cart = []; 
-      saveUserData(); 
-      updateBadges(); 
-      closeCartModal(); 
-    } else showToast('Keranjang kosong!', '#e74c3c'); 
-  }
-  
-  function renderOOTD() { 
-    const grid = document.getElementById('ootdGrid'); 
-    if (grid) {
-      grid.innerHTML = postsData.map((post, idx) => {
-        const isOwn = isOwnPost(post.username);
-        return `<div class="ootd-card"><div class="card-img"><img src="${post.imgUrl}" alt="ootd" onerror="this.src='https://picsum.photos/400/500?random=${idx}'"><div class="card-actions"><button class="fav-btn ${isFavInspirasi(post.id) ? 'active' : ''}" onclick="toggleFavInspirasi(${post.id})"><i class="fa-${isFavInspirasi(post.id) ? 'solid' : 'regular'} fa-heart"></i></button>${isOwn ? `<button class="delete-btn" onclick="deleteUserPost(${post.id})"><i class="fas fa-trash"></i></button>` : ''}</div></div><div class="card-info"><div style="display:flex; gap:8px; align-items:center;"><div class="avatar">${post.avatar}</div><strong>${post.username}</strong></div><p style="font-size:0.85rem; margin-top:8px;">${post.caption}</p><div class="post-stats"><i class="fas fa-heart"></i> ${post.likes}</div></div></div>`;
-      }).join('');
-    }
-  }
-  
-  function renderThriftGrid() { 
-    const grid = document.getElementById('thriftGrid'); 
-    if (grid) grid.innerHTML = thriftItems.map((item, idx) => `<div class="thrift-card"><div class="card-img"><img src="${item.imgUrl}" alt="${item.name}" onerror="this.src='https://picsum.photos/400/400?random=${idx}'"><div class="card-actions"><button class="fav-btn ${isFavMarket(item.id) ? 'active' : ''}" onclick="toggleFavMarket(${item.id})"><i class="fa-${isFavMarket(item.id) ? 'solid' : 'regular'} fa-heart"></i></button><button class="cart-btn" onclick="addToCart(${item.id})"><i class="fas fa-shopping-cart"></i></button></div></div><div class="card-info"><div class="brand">${item.brand}</div><div class="name">${item.name}</div><div class="price"><span>Rp${item.original.toLocaleString()}</span>Rp${item.price.toLocaleString()}</div></div></div>`).join(''); 
-  }
-  
-  function renderCartModal() { 
-    const container = document.getElementById('cartItemsList'); 
-    if (cart.length === 0) { container.innerHTML = '<div class="empty-msg">Keranjang masih kosong</div>'; document.getElementById('cartTotal').innerHTML = ''; return; } 
-    let total = 0; 
-    container.innerHTML = cart.map(item => { total += item.price * item.quantity; return `<div class="cart-item"><img src="${item.imgUrl}" class="cart-item-img" onerror="this.src='https://picsum.photos/70/70'"><div class="cart-item-info"><div class="cart-item-title">${item.name}</div><div class="cart-item-price">Rp${item.price.toLocaleString()}</div><div class="cart-item-quantity">Jumlah: ${item.quantity}</div></div><button class="remove-item" onclick="removeFromCart(${item.id})"><i class="fas fa-times"></i></button></div>`; }).join(''); 
-    document.getElementById('cartTotal').innerHTML = `Total: Rp${total.toLocaleString()}`; 
-  }
-  
-  let currentFavTab = 'inspirasi';
-  function switchFavTab(tab) { 
-    currentFavTab = tab; 
-    document.querySelectorAll('.fav-tab').forEach(btn => btn.classList.remove('active')); 
-    if (tab === 'inspirasi') { 
-      document.querySelector('.fav-tab:first-child').classList.add('active'); 
-      document.getElementById('favInspirasiList').style.display = 'block'; 
-      document.getElementById('favMarketList').style.display = 'none'; 
-    } else { 
-      document.querySelector('.fav-tab:last-child').classList.add('active'); 
-      document.getElementById('favInspirasiList').style.display = 'none'; 
-      document.getElementById('favMarketList').style.display = 'block'; 
-    } 
-    renderWishlistModal(); 
-  }
-  
-  function renderWishlistModal() { 
-    const inspContainer = document.getElementById('favInspirasiList'); 
-    const inspItems = favInspirasi.map(id => postsData.find(p => p.id === id)).filter(p => p); 
-    inspContainer.innerHTML = inspItems.length ? inspItems.map((post, idx) => `<div class="fav-item"><img src="${post.imgUrl}" class="fav-item-img" onerror="this.src='https://picsum.photos/70/70?random=${idx}'"><div class="fav-item-info"><div class="fav-item-title">${post.username}</div><div style="font-size:0.8rem; color:var(--text-muted);">${post.caption.substring(0,50)}...</div></div><button class="remove-fav" onclick="toggleFavInspirasi(${post.id})"><i class="fas fa-times"></i></button></div>`).join('') : '<div class="empty-msg">Belum ada favorit inspirasi</div>'; 
-    const marketContainer = document.getElementById('favMarketList'); 
-    const marketItems = favMarket.map(id => thriftItems.find(i => i.id === id)).filter(i => i); 
-    marketContainer.innerHTML = marketItems.length ? marketItems.map((item, idx) => `<div class="fav-item"><img src="${item.imgUrl}" class="fav-item-img" onerror="this.src='https://picsum.photos/70/70?random=${idx}'"><div class="fav-item-info"><div class="fav-item-title">${item.name}</div><div class="fav-item-price">Rp${item.price.toLocaleString()}</div></div><button class="remove-fav" onclick="toggleFavMarket(${item.id})"><i class="fas fa-times"></i></button><button class="cart-btn" style="margin-left:8px;" onclick="addToCart(${item.id}); closeWishlistModal();">🛒</button></div>`).join('') : '<div class="empty-msg">Belum ada favorit market</div>'; 
-  }
-  
-  function updateBadges() { 
-    document.getElementById('wishlistCount').innerText = favInspirasi.length + favMarket.length; 
-    document.getElementById('cartCount').innerText = cart.reduce((s, i) => s + i.quantity, 0); 
-  }
-  
-  function showToast(msg, color = '#7A9E7E') { 
-    let toast = document.getElementById('toastMsg'); 
-    if (!toast) { 
-      toast = document.createElement('div'); 
-      toast.id = 'toastMsg'; 
-      toast.style.position = 'fixed'; 
-      toast.style.bottom = '20px'; 
-      toast.style.left = '50%'; 
-      toast.style.transform = 'translateX(-50%)'; 
-      toast.style.backgroundColor = color; 
-      toast.style.color = 'white'; 
-      toast.style.padding = '12px 24px'; 
-      toast.style.borderRadius = '50px'; 
-      toast.style.zIndex = '2000'; 
-      toast.style.opacity = '0'; 
-      toast.style.transition = 'opacity 0.3s'; 
-      document.body.appendChild(toast); 
-    } 
-    toast.textContent = msg; 
-    toast.style.backgroundColor = color; 
-    toast.style.opacity = '1'; 
-    setTimeout(() => toast.style.opacity = '0', 2500); 
-  }
-  
-  function openLoginModal() { document.getElementById('loginModal').classList.add('active'); }
-  function closeLoginModal() { document.getElementById('loginModal').classList.remove('active'); }
-  function openRegisterModal() { document.getElementById('registerModal').classList.add('active'); }
-  function closeRegisterModal() { document.getElementById('registerModal').classList.remove('active'); }
-  function openWishlistModal() { if (!currentUser) { showToast('Login dulu untuk melihat favorit!', '#e74c3c'); return; } renderWishlistModal(); document.getElementById('wishlistModal').classList.add('active'); }
-  function closeWishlistModal() { document.getElementById('wishlistModal').classList.remove('active'); }
-  function openCartModal() { renderCartModal(); document.getElementById('cartModal').classList.add('active'); }
-  function closeCartModal() { document.getElementById('cartModal').classList.remove('active'); }
-  function openLineCommunity() { showToast('Membuka grup LINE Komunitas ThriftFit'); window.open('https://line.me/R/ti/g/thriftfit_community', '_blank'); }
-  function openWACommunity() { showToast('Membuka grup WhatsApp Komunitas ThriftFit'); window.open('https://chat.whatsapp.com/thriftfit_community', '_blank'); }
-  function scrollToFeed() { showHome(); setTimeout(() => document.getElementById('feed').scrollIntoView({ behavior: 'smooth' }), 100); }
-  function scrollToMarket() { showHome(); setTimeout(() => document.getElementById('thrift').scrollIntoView({ behavior: 'smooth' }), 100); }
-  function showHome() { document.getElementById('homePage').style.display = 'block'; document.getElementById('uploadPage').style.display = 'none'; document.getElementById('profilePage').style.display = 'none'; }
-  function showUploadPage() { if (!currentUser) { showToast('Login dulu untuk upload OOTD!', '#e74c3c'); return; } document.getElementById('homePage').style.display = 'none'; document.getElementById('uploadPage').style.display = 'block'; document.getElementById('profilePage').style.display = 'none'; }
-  function showProfilePage() { if (!currentUser) { showToast('Login dulu untuk melihat profil!', '#e74c3c'); return; } document.getElementById('homePage').style.display = 'none'; document.getElementById('uploadPage').style.display = 'none'; document.getElementById('profilePage').style.display = 'block'; renderUserPosts(); }
-  
-  document.getElementById('inspirasiLink').addEventListener('click', (e) => { e.preventDefault(); scrollToFeed(); });
-  document.getElementById('marketLink').addEventListener('click', (e) => { e.preventDefault(); scrollToMarket(); });
-  document.getElementById('profileNavLink').addEventListener('click', (e) => { e.preventDefault(); showProfilePage(); });
-  window.onclick = (e) => { if (e.target.classList && e.target.classList.contains('modal-overlay')) e.target.classList.remove('active'); };
-  
-  loadUserData();
-  console.log('ThriftFit berjalan! Postingan sekarang tersimpan di localStorage dan tidak akan hilang saat refresh.');
+};
 </script>
 </body>
 </html>
